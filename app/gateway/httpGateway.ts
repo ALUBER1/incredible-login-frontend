@@ -14,6 +14,12 @@ export class HttpGateway {
         this.httpClient = new HttpClient();
     }
 
+    public async info(): Promise<boolean> {
+        return this.httpClient.get<string>(`${env.BACKEND_URL}/info`)
+            .then(_ => true)
+            .catch(_ => false)
+    }
+
     public async createUser(user: UserDto): Promise<UserResponseDto> {
         return this.httpClient.post<UserResponseDto>(`${env.BACKEND_URL}/users`, user)
             .then(res => res)
@@ -118,6 +124,24 @@ export class HttpGateway {
 
     public async removeUserToGroup(groupId: string, userId: string): Promise<UserResponseDto> {
         return this.httpClient.delete<UserResponseDto>(`${env.BACKEND_URL}/groups/${groupId}/users/${userId}`)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
+
+    public async getConversations(userId: string): Promise<UserResponseDto[]> {
+        return this.httpClient.get<UserResponseDto[]>(`${env.BACKEND_URL}/conversations/${userId}`)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
+
+    public async getConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpClient.get<UserResponseDto[]>(`${env.BACKEND_URL}/conversations/${userId}/${otherUserId}`)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
+
+    public async deleteConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpClient.delete<UserResponseDto[]>(`${env.BACKEND_URL}/conversations/${userId}/${otherUserId}`)
             .then(res => res)
             .catch(err => {console.log(err);throw new Error(err)})
     }

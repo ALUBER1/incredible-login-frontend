@@ -13,6 +13,10 @@ export class HttpService {
         this.httpGateway = new HttpGateway()
     }
 
+    public async info(): Promise<boolean> {
+        return this.httpGateway.info()
+    }
+
     public async createUser(user: UserDto): Promise<UserResponseDto> {
         return this.httpGateway.createUser(user)
     }
@@ -83,5 +87,17 @@ export class HttpService {
 
     public async removeUserToGroup(groupId: string, userId: string): Promise<UserResponseDto> {
         return this.httpGateway.removeUserToGroup(groupId, userId)
+    }
+
+    public async getConversations(userId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.getConversations(userId)
+    }
+
+    public async getConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.getConversation(userId, otherUserId)
+    }
+
+    public async deleteConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.deleteConversation(userId, otherUserId)
     }
 }
