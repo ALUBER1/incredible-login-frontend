@@ -103,4 +103,22 @@ export class HttpGateway {
             .then(res => res)
             .catch(err => {console.log(err);throw new Error(err)})
     }
+
+    public async getUsersInGroup(groupId: string): Promise<UserResponseDto[]> {
+        return this.httpClient.get<UserResponseDto[]>(`${env.BACKEND_URL}/groups/${groupId}/users`)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
+
+    public async addUserToGroup(groupId: string, user: UserDto): Promise<UserResponseDto> {
+        return this.httpClient.post<UserResponseDto>(`${env.BACKEND_URL}/groups/${groupId}/users`, user)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
+
+    public async removeUserToGroup(groupId: string, userId: string): Promise<UserResponseDto> {
+        return this.httpClient.delete<UserResponseDto>(`${env.BACKEND_URL}/groups/${groupId}/users/${userId}`)
+            .then(res => res)
+            .catch(err => {console.log(err);throw new Error(err)})
+    }
 }

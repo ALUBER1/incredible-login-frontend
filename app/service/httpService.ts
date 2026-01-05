@@ -72,4 +72,16 @@ export class HttpService {
     public async updateMessage(messageId: string, newMessage: MessageDto): Promise<MessageResponseDto> {
         return this.httpGateway.updateMessage(messageId, newMessage)
     }
+
+    public async getUsersInGroup(groupId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.getUsersInGroup(groupId)
+    }
+
+    public async addUserToGroup(groupId: string, user: UserDto): Promise<UserResponseDto> {
+        return this.httpGateway.addUserToGroup(groupId, user)
+    }
+
+    public async removeUserToGroup(groupId: string, userId: string): Promise<UserResponseDto> {
+        return this.httpGateway.removeUserToGroup(groupId, userId)
+    }
 }
