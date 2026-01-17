@@ -1,3 +1,4 @@
 export interface UserDto {
-    username: string
+    username: string,
+    password: string
 }

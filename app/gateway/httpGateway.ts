@@ -145,4 +145,10 @@ export class HttpGateway {
             .then(res => res)
             .catch(err => {console.log(err);throw new Error(err)})
     }
+
+    public async login(user: UserDto): Promise<boolean> {
+        return this.httpClient.post<any>(`${env.BACKEND_URL}/login`, user)
+            .then(_ => true)
+            .catch(_ => false)
+    }
 }

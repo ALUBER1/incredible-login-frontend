@@ -100,4 +100,8 @@ export class HttpService {
     public async deleteConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
         return this.httpGateway.deleteConversation(userId, otherUserId)
     }
+
+    public async login(user: UserDto): Promise<boolean> {
+        return this.httpGateway.login(user)
+    }
 }
