@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+:root {
+    --input-color: #778DA9;
+    --background-color: #0d1b2a;
+    --form-bg-color: #415A77;
+    --focus-color: #E0E1DD;
+}

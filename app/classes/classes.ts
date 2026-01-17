@@ -1,9 +1,30 @@
-import { defaultColors } from "./helper"
-
 export function loginFormClass(): string {
-    return "w-full h-full flex flex-col"
+    return `
+        w-[70%] 
+        h-[70%] 
+        flex 
+        flex-col 
+        bg-(--form-bg-color)
+        rounded-2xl 
+        items-center
+    `
 }
 
 export function inputFieldClass(): string {
-    return `bg-[${defaultColors.inputColor}`
+    return `
+        bg-(--input-color) 
+        w-[50%] 
+        mt-10 
+        rounded-md 
+        h-[3em] 
+        outline-none 
+        pl-3 
+        pr-3
+        border-transparent
+        focus:border-b-(--focus-color)
+        border-2
+        transition-all
+        ease-in-out
+        duration-300
+    `
 }

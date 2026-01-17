@@ -1,5 +1,4 @@
 import "./globals.css"
-import { defaultColors } from "./classes/helper";
 
 export default function RootLayout({
   children,
@@ -8,7 +7,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full w-full m-0">
-      <body className={"h-full w-full m-0 bg-[" + defaultColors.backgroundColor + "]"}>
+      <body className={"h-full w-full m-0 bg-(--background-color)"}>
         {children}
       </body>
     </html>
