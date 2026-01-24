@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { UserResponseDto } from "../dto/userResponseDto";
 import { HttpService } from "../service/httpService";
 
-export default function temp() {
+export default function Temp() {
     const [users, setUsers] = useState<UserResponseDto | null>(null);
 
   useEffect(() => {

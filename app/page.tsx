@@ -1,10 +1,12 @@
-import LandingPage from "./pages/landingPage";
+import LandingPage from "./login/page";
+import PrivateRoute from "./pages/privateRoute";
+import Temp from "./home/page";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-
   return (
-    <div className="h-full w-full">
-      <LandingPage></LandingPage>
-    </div>
-  );
+    <PrivateRoute>
+      <Temp />
+    </PrivateRoute>
+  )
 }
