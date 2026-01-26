@@ -2,16 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { UserResponseDto } from "../dto/userResponseDto";
-import { HttpService } from "../service/httpService";
+import { useHttp, useLogout } from "../httpProvider";
 
 export default function Temp() {
-    const [users, setUsers] = useState<UserResponseDto | null>(null);
+    const [users, setUsers] = useState<UserResponseDto[] | null>(null);
+    const logout = useLogout();
+    const httpProvider = useHttp()
 
   useEffect(() => {
-    const gateway = new HttpService();
-    gateway.getUser("14bdc86a-1c6b-43d9-aa32-9c445fb5a086").then(setUsers);
+    httpProvider?.getUsers().then(setUsers).catch((err) => {
+        if (err.status == 401) logout();
+    });
   }, []);
 
   if (!users) return <div>Loading...</div>;
-  return <h1>{users.username}</h1>
+  return <h1>{users[0].username}</h1>
 }
