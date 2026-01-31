@@ -15,6 +15,11 @@ export default function LoginForm() {
     const router = useRouter();
     const httpProvider = useHttp();
     const [token, setToken] = useState('')
+    const [username, setUsername] = useState<string | null>(null);
+    const [password, setPassword] = useState<string | null>(null);
+    const [signInUsername, setSignInUsername] = useState<string | null>(null);
+    const [signInPassword, setSignInPassword] = useState<string | null>(null);
+    const [invalid, setInvalid] = useState<InvalidType>(InvalidType.NOERROR);
 
     useEffect(
         () => {
@@ -23,14 +28,12 @@ export default function LoginForm() {
         }, [token]
     )
 
-
-    const [username, setUsername] = useState<string | null>(null);
-    const [password, setPassword] = useState<string | null>(null);
-    const [signInUsername, setSignInUsername] = useState<string | null>(null);
-    const [signInPassword, setSignInPassword] = useState<string | null>(null);
-    const [invalid, setInvalid] = useState<InvalidType>(InvalidType.NOERROR);
-
-
+    useEffect(() => {
+        setTimeout(() => {
+            if (invalid != InvalidType.NOERROR)
+                setInvalid(InvalidType.NOERROR)
+            }, 1000)
+    }, [invalid])
 
     const handleSubmit = () => {
         if (username && password)
@@ -40,8 +43,9 @@ export default function LoginForm() {
                     if (res) {
                         httpProvider.setInfo(res.access_token, res.user.uuid)
                         setToken(res.access_token)
-                    } else
+                    } else{
                         setInvalid(InvalidType.WRONGPASSWORD)
+                    console.log(invalid)}
                 })
         else
             setInvalid(InvalidType.INVALID)
@@ -80,15 +84,15 @@ export default function LoginForm() {
 
     return ( 
         <div className={loginFormClass()}>
-            <InputField onChange={handleUsername} >username</InputField>
-            <InputField onChange={handlePassword} >password</InputField>
+            <InputField onChange={handleUsername} invalid={invalid != InvalidType.NOERROR}>username</InputField>
+            <InputField onChange={handlePassword} invalid={invalid != InvalidType.NOERROR}>password</InputField>
             <h6 className="w-[50%] cursor-pointer">password dimenticata?</h6>
             <br />
             <SubmitButton callback={handleSubmit}>LOGIN</SubmitButton>
             <hr className="w-[90%] mt-20" />
             <h1 className="h-[3em] text-2xl">Non hai un account? Registrati!</h1>
-            <InputField onChange={handleSignInUsername} >username</InputField>
-            <InputField onChange={handleSignInPassword} >password</InputField>
+            <InputField onChange={handleSignInUsername} invalid={false}>username</InputField>
+            <InputField onChange={handleSignInPassword} invalid={false}>password</InputField>
             <br />
             <SubmitButton callback={handleSignIn}>Sign In</SubmitButton>
             <hr className="w-[90%] mt-20" />

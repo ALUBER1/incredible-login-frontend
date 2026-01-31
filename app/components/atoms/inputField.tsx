@@ -1,6 +1,12 @@
-import { inputFieldClass } from "@/app/classes/classes";
+import { inputFieldClass, invalidInputClass } from "@/app/classes/classes";
 import { ChangeEvent } from "react";
 
-export default function InputField({onChange, children}: {onChange: (value: ChangeEvent<HTMLInputElement>) => void, children: string}) {
-    return <input className={inputFieldClass()} onChange={onChange} placeholder={children} />
+export default function InputField({onChange, children, invalid}: {onChange: (value: ChangeEvent<HTMLInputElement>) => void, children: string, invalid: boolean}) {
+    return (
+        <input 
+            className={invalid? invalidInputClass() : inputFieldClass()} 
+            onChange={onChange} 
+            placeholder={children} 
+        />
+    )
 }

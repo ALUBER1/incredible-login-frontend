@@ -23,9 +23,6 @@ export function inputFieldClass(): string {
         border-transparent
         focus:border-b-(--focus-color)
         border-2
-        transition-all
-        ease-in-out
-        duration-300
     `
 }
 
@@ -40,5 +37,20 @@ export function loginButtonClass(): string {
         rounded-md 
         h-[3em]
         border-1
+    `
+}
+
+export function invalidInputClass(): string {
+    return `
+        bg-(--input-color) 
+        w-[50%] 
+        mt-10 
+        rounded-md 
+        h-[3em] 
+        outline-none 
+        pl-3 
+        pr-3
+        border-3
+        border-[#ff0000]
     `
 }
