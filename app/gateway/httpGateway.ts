@@ -6,6 +6,12 @@ import { GroupResponseDto } from "../dto/groupResponseDto";
 import { GroupDto } from "../dto/groupDto";
 import { MessageDto } from "../dto/messageDto";
 import { MessageResponseDto } from "../dto/messageResponseDto";
+import LoginDto from "../dto/loginDto";
+
+interface Error {
+    response_code: number,
+    message: string
+}
 
 export class HttpGateway {
     httpClient: HttpClient;
@@ -20,9 +26,9 @@ export class HttpGateway {
             .catch(_ => false)
     }
 
-    public async createUser(user: UserDto, accessToken: string): Promise<string> {
-        return this.httpClient.post<{access_token: string}>(`${env.BACKEND_URL}/users`, user, accessToken)
-            .then(res => res.access_token)
+    public async createUser(user: UserDto, accessToken: string): Promise<LoginDto> {
+        return this.httpClient.post<LoginDto>(`${env.BACKEND_URL}/users`, user, accessToken)
+            .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
@@ -80,14 +86,14 @@ export class HttpGateway {
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async sendMessage(user: MessageDto, accessToken: string): Promise<MessageResponseDto> {
-        return this.httpClient.post<MessageResponseDto>(`${env.BACKEND_URL}/messages`, user, accessToken)
+    public async sendMessage(message: MessageDto, accessToken: string, userId: string): Promise<MessageResponseDto> {
+        return this.httpClient.post<MessageResponseDto>(`${env.BACKEND_URL}/messages/${userId}`, message, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async getMessages(accessToken: string): Promise<MessageResponseDto[]> {
-        return this.httpClient.get<MessageResponseDto[]>(`${env.BACKEND_URL}/messages`, accessToken)
+    public async getMessages(accessToken: string, userId: string): Promise<MessageResponseDto[]> {
+        return this.httpClient.get<MessageResponseDto[]>(`${env.BACKEND_URL}/messages/${userId}`, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
@@ -146,9 +152,9 @@ export class HttpGateway {
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async login(user: UserDto): Promise<string | null> {
-        return this.httpClient.post<{access_token: string}>(`${env.BACKEND_URL}/login`, user, "")
-            .then(res => res.access_token)
-            .catch(_ => null)
+    public async login(user: UserDto): Promise<LoginDto | null> {
+        return this.httpClient.post<LoginDto>(`${env.BACKEND_URL}/login`, user, "")
+            .then(res => res)
+            .catch((err: Error) => {console.log(err.message);return null})
     }
 }

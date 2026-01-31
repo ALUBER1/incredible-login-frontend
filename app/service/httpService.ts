@@ -5,26 +5,34 @@ import { GroupDto } from "../dto/groupDto";
 import { GroupResponseDto } from "../dto/groupResponseDto";
 import { MessageDto } from "../dto/messageDto";
 import { MessageResponseDto } from "../dto/messageResponseDto";
+import LoginDto from "../dto/loginDto";
 
 export class HttpService {
     httpGateway: HttpGateway;
     accessToken: string;
+    userUuid: string;
 
     constructor() {
         this.httpGateway = new HttpGateway()
         this.accessToken = ''
+        this.userUuid = ''
     }
 
-    public setToken(token: string): void {
+    public setInfo(token: string, userUuid: string): void {
         this.accessToken = token;
+        this.userUuid = userUuid;
         localStorage.setItem("ACCESS_TOKEN", token)
+    }
+
+    public getUuid(): string {
+        return this.userUuid
     }
 
     public async info(): Promise<boolean> {
         return this.httpGateway.info(this.accessToken)
     }
 
-    public async createUser(user: UserDto): Promise<string> {
+    public async createUser(user: UserDto): Promise<LoginDto> {
         return this.httpGateway.createUser(user, this.accessToken)
     }
 
@@ -36,12 +44,12 @@ export class HttpService {
         return this.httpGateway.getUser(userId, this.accessToken)
     }
 
-    public async deleteUser(userId: string): Promise<UserResponseDto> {
-        return this.httpGateway.deleteUser(userId, this.accessToken)
+    public async deleteUser(): Promise<UserResponseDto> {
+        return this.httpGateway.deleteUser(this.userUuid, this.accessToken)
     }
 
-    public async updateUser(userId: string, newUser: UserDto): Promise<UserResponseDto> {
-        return this.httpGateway.updateUser(userId, newUser, this.accessToken)
+    public async updateUser(newUser: UserDto): Promise<UserResponseDto> {
+        return this.httpGateway.updateUser(this.userUuid, newUser, this.accessToken)
     }
 
     public async createGroup(group: GroupDto): Promise<GroupResponseDto> {
@@ -52,12 +60,12 @@ export class HttpService {
         return this.httpGateway.getGroups(this.accessToken)
     }
 
-    public async getGroup(userId: string): Promise<GroupResponseDto> {
-        return this.httpGateway.getGroup(userId, this.accessToken)
+    public async getGroup(groupId: string): Promise<GroupResponseDto> {
+        return this.httpGateway.getGroup(groupId, this.accessToken)
     }
 
-    public async deleteGroup(userId: string): Promise<GroupResponseDto> {
-        return this.httpGateway.deleteGroup(userId, this.accessToken)
+    public async deleteGroup(groupId: string): Promise<GroupResponseDto> {
+        return this.httpGateway.deleteGroup(groupId, this.accessToken)
     }
 
     public async updateGroup(groupId: string, newGroup: GroupDto): Promise<GroupResponseDto> {
@@ -65,11 +73,11 @@ export class HttpService {
     }
 
     public async sendMessage(message: MessageDto): Promise<MessageResponseDto> {
-        return this.httpGateway.sendMessage(message, this.accessToken)
+        return this.httpGateway.sendMessage(message, this.accessToken, this.userUuid)
     }
 
     public async getMessages(): Promise<MessageResponseDto[]> {
-        return this.httpGateway.getMessages(this.accessToken)
+        return this.httpGateway.getMessages(this.accessToken, this.userUuid)
     }
 
     public async getMessage(messageId: string): Promise<MessageResponseDto> {
@@ -96,19 +104,19 @@ export class HttpService {
         return this.httpGateway.removeUserToGroup(groupId, userId, this.accessToken)
     }
 
-    public async getConversations(userId: string): Promise<UserResponseDto[]> {
-        return this.httpGateway.getConversations(userId, this.accessToken)
+    public async getConversations(): Promise<UserResponseDto[]> {
+        return this.httpGateway.getConversations(this.userUuid, this.accessToken)
     }
 
-    public async getConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
-        return this.httpGateway.getConversation(userId, otherUserId, this.accessToken)
+    public async getConversation(otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.getConversation(this.userUuid, otherUserId, this.accessToken)
     }
 
-    public async deleteConversation(userId: string, otherUserId: string): Promise<UserResponseDto[]> {
-        return this.httpGateway.deleteConversation(userId, otherUserId, this.accessToken)
+    public async deleteConversation(otherUserId: string): Promise<UserResponseDto[]> {
+        return this.httpGateway.deleteConversation(this.userUuid, otherUserId, this.accessToken)
     }
 
-    public async login(user: UserDto): Promise<string | null> {
+    public async login(user: UserDto): Promise<LoginDto | null> {
         return this.httpGateway.login(user)
     }
 }

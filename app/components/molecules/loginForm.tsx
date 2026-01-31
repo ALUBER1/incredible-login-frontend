@@ -38,8 +38,8 @@ export default function LoginForm() {
                 .catch(() => setInvalid(InvalidType.WRONGPASSWORD))
                 .then((res) => {
                     if (res) {
-                        httpProvider.setToken(res)
-                        setToken(res)
+                        httpProvider.setInfo(res.access_token, res.user.uuid)
+                        setToken(res.access_token)
                     } else
                         setInvalid(InvalidType.WRONGPASSWORD)
                 })
@@ -51,8 +51,8 @@ export default function LoginForm() {
         if (signInUsername && signInPassword)
             httpProvider?.createUser({username: signInUsername, password: signInPassword})
                 .then((res) => {
-                    httpProvider.setToken(res)
-                    setToken(res)
+                    httpProvider.setInfo(res.access_token, res.user.uuid)
+                    setToken(res.access_token)
                 })
         else
             setInvalid(InvalidType.INVALID)
