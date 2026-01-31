@@ -1,0 +1,56 @@
+export function loginFormClass(): string {
+    return `
+        w-[70%] 
+        h-[70%] 
+        flex 
+        flex-col 
+        bg-(--form-bg-color)
+        rounded-2xl 
+        items-center
+    `
+}
+
+export function inputFieldClass(): string {
+    return `
+        bg-(--input-color) 
+        w-[50%] 
+        mt-10 
+        rounded-md 
+        h-[3em] 
+        outline-none 
+        pl-3 
+        pr-3
+        border-transparent
+        focus:border-b-(--focus-color)
+        border-2
+    `
+}
+
+export function loginButtonClass(): string {
+    return `
+        cursor-pointer
+        w-[50%] 
+        hover:bg-(--input-color)
+        transition-all
+        ease-in-out
+        duration-300
+        rounded-md 
+        h-[3em]
+        border-1
+    `
+}
+
+export function invalidInputClass(): string {
+    return `
+        bg-(--input-color) 
+        w-[50%] 
+        mt-10 
+        rounded-md 
+        h-[3em] 
+        outline-none 
+        pl-3 
+        pr-3
+        border-3
+        border-[#ff0000]
+    `
+}
