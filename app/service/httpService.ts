@@ -24,7 +24,7 @@ export class HttpService {
         return this.httpGateway.info(this.accessToken)
     }
 
-    public async createUser(user: UserDto): Promise<UserResponseDto> {
+    public async createUser(user: UserDto): Promise<string> {
         return this.httpGateway.createUser(user, this.accessToken)
     }
 

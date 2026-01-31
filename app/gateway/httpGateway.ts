@@ -20,9 +20,9 @@ export class HttpGateway {
             .catch(_ => false)
     }
 
-    public async createUser(user: UserDto, accessToken: string): Promise<UserResponseDto> {
-        return this.httpClient.post<UserResponseDto>(`${env.BACKEND_URL}/users`, user, accessToken)
-            .then(res => res)
+    public async createUser(user: UserDto, accessToken: string): Promise<string> {
+        return this.httpClient.post<{access_token: string}>(`${env.BACKEND_URL}/users`, user, accessToken)
+            .then(res => res.access_token)
             .catch(err => {console.log(err.message);throw err})
     }
 

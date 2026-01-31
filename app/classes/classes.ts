@@ -28,3 +28,17 @@ export function inputFieldClass(): string {
         duration-300
     `
 }
+
+export function loginButtonClass(): string {
+    return `
+        cursor-pointer
+        w-[50%] 
+        hover:bg-(--input-color)
+        transition-all
+        ease-in-out
+        duration-300
+        rounded-md 
+        h-[3em]
+        border-1
+    `
+}
