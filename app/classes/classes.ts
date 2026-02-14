@@ -1,7 +1,7 @@
 export function loginFormClass(): string {
     return `
         w-[70%] 
-        h-[70%] 
+        h-[80%] 
         flex 
         flex-col 
         bg-(--form-bg-color)
@@ -22,7 +22,6 @@ export function inputFieldClass(): string {
         pr-3
         border-transparent
         focus:border-b-(--focus-color)
-        border-2
     `
 }
 
@@ -52,5 +51,15 @@ export function invalidInputClass(): string {
         pr-3
         border-3
         border-[#ff0000]
+    `
+}
+
+export function container(): string {
+    return `
+        flex 
+        flex-col 
+        w-full 
+        justify-center 
+        items-center
     `
 }

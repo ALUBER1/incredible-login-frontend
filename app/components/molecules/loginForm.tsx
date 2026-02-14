@@ -1,6 +1,6 @@
 "use client"
 
-import { loginFormClass } from "@/app/classes/classes"
+import { container, loginFormClass } from "@/app/classes/classes"
 import InputField from "../atoms/inputField"
 import SubmitButton from "../atoms/submitButton"
 import { ChangeEvent, useEffect, useState } from "react"
@@ -62,12 +62,12 @@ export default function LoginForm() {
     
 
     return ( 
-        <>
+        <div className={container()}>
             <InputField onChange={handleUsername} invalid={invalid != InvalidType.NOERROR}>username</InputField>
             <InputField onChange={handlePassword} invalid={invalid != InvalidType.NOERROR}>password</InputField>
             <h6 className="w-[50%] cursor-pointer">password dimenticata?</h6>
             <br />
             <SubmitButton callback={handleSubmit}>LOGIN</SubmitButton>
-        </>
+        </div>
     )
 }

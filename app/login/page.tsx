@@ -8,9 +8,8 @@ export default function LandingPage() {
         <div className="h-full w-full flex items-center justify-center">
             <div className={loginFormClass()}>
                 <LoginForm />
-                <hr className="w-[90%] mt-20" />
                 <SignInWith />
-                <hr className="w-[90%] mt-20" />
+                <hr className="w-[90%] mt-10" />
                 <SignInForm />
             </div>
         </div>
