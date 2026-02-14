@@ -3,20 +3,28 @@
 import { useEffect, useState } from "react";
 import { UserResponseDto } from "../dto/userResponseDto";
 import { useHttp, useLogout } from "../httpProvider";
+import { sectionClass } from "../classes/classes";
+import ConversationList from "../components/molecules/conversationList";
 
 export default function Temp() {
-    const [users, setUsers] = useState<UserResponseDto | null>(null);
+    const [conversations, setConversations] = useState<UserResponseDto[] | null>(null);
     const logout = useLogout();
     const httpProvider = useHttp()
 
   useEffect(() => {
     const uuid = httpProvider?.getUuid()
     if (uuid?.length == 0)logout()
-    httpProvider?.getUser(uuid ?? '').then(setUsers).catch((err) => {
+    httpProvider?.getConversations().then(setConversations).catch((err) => {
         if (err.status == 401) logout();
     });
   }, []);
 
-  if (!users) return <div>Loading...</div>;
-  return <h1>{users.username}</h1>
+  if (!conversations) return <div>Loading...</div>;
+  return (
+    <div className="h-full w-full flex items-center justify-center">
+      <div className={sectionClass()}>
+        <ConversationList conversations={conversations} />
+      </div>
+    </div>
+  )
 }

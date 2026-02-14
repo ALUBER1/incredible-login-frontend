@@ -1,4 +1,4 @@
-import { loginFormClass } from "../classes/classes";
+import { sectionClass } from "../classes/classes";
 import LoginForm from "../components/molecules/loginForm";
 import SignInForm from "../components/molecules/signInForm";
 import SignInWith from "../components/molecules/signInWith";
@@ -6,7 +6,7 @@ import SignInWith from "../components/molecules/signInWith";
 export default function LandingPage() {
     return (
         <div className="h-full w-full flex items-center justify-center">
-            <div className={loginFormClass()}>
+            <div className={sectionClass()}>
                 <LoginForm />
                 <SignInWith />
                 <hr className="w-[90%] mt-10" />
