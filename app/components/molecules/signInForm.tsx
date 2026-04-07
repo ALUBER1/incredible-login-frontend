@@ -6,6 +6,7 @@ import SubmitButton from "../atoms/submitButton";
 import { useRouter } from "next/navigation";
 import { useHttp } from "@/app/httpProvider";
 import { container } from "@/app/classes/classes";
+import PasswordInputField from "../atoms/passwordInputField";
 
 enum InvalidType {
     NOERROR, INVALID, WRONGPASSWORD
@@ -58,8 +59,7 @@ export default function SignInForm() {
         <div className={container()}>
             <h1 className="h-[3em] text-2xl">Non hai un account? Registrati!</h1>
             <InputField onChange={handleSignInUsername} invalid={invalid != InvalidType.NOERROR}>username</InputField>
-            <InputField onChange={handleSignInPassword} invalid={invalid != InvalidType.NOERROR}>password</InputField>
-            <br />
+            <PasswordInputField onChange={handleSignInPassword} invalid={invalid != InvalidType.NOERROR}>password</PasswordInputField><br />
             <SubmitButton callback={handleSignIn}>Sign In</SubmitButton>
         </div>
     )

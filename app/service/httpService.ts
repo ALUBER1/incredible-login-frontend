@@ -14,14 +14,21 @@ export class HttpService {
 
     constructor() {
         this.httpGateway = new HttpGateway()
-        this.accessToken = ''
-        this.userUuid = ''
+        if (typeof localStorage !== "undefined") {
+            this.accessToken = localStorage.getItem("ACCESS_TOKEN") ?? ''
+            this.userUuid = localStorage.getItem("USER_ID") ?? ''
+        }
+        else {
+            this.accessToken = ''
+            this.userUuid = ''
+        }
     }
 
     public setInfo(token: string, userUuid: string): void {
         this.accessToken = token;
         this.userUuid = userUuid;
         localStorage.setItem("ACCESS_TOKEN", token)
+        localStorage.setItem("USER_ID", userUuid)
     }
 
     public getUuid(): string {

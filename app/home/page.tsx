@@ -6,7 +6,7 @@ import { useHttp, useLogout } from "../httpProvider";
 import { sectionClass } from "../classes/classes";
 import ConversationList from "../components/molecules/conversationList";
 
-export default function Temp() {
+export default function HomePage() {
     const [conversations, setConversations] = useState<UserResponseDto[] | null>(null);
     const logout = useLogout();
     const httpProvider = useHttp()
