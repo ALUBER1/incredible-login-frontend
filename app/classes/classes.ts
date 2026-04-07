@@ -7,6 +7,7 @@ export function sectionClass(): string {
         bg-(--form-bg-color)
         rounded-2xl 
         items-center
+        p-10
     `
 }
 
@@ -77,5 +78,7 @@ export function conversationCard() {
         items-center
         text-xl
         justify-between
+        bg-(--background-color)
+        cursor-pointer
     `
 }
