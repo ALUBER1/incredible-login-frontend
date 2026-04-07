@@ -1,4 +1,4 @@
-export function loginFormClass(): string {
+export function sectionClass(): string {
     return `
         w-[70%] 
         h-[80%] 
@@ -7,6 +7,7 @@ export function loginFormClass(): string {
         bg-(--form-bg-color)
         rounded-2xl 
         items-center
+        p-10
     `
 }
 
@@ -61,5 +62,23 @@ export function container(): string {
         w-full 
         justify-center 
         items-center
+    `
+}
+
+export function conversationCard() {
+    return `
+        border-2
+        rounded-2xl
+        w-full
+        h-[3em]
+        flex
+        flex-row
+        pl-[20px]
+        pr-[20px]
+        items-center
+        text-xl
+        justify-between
+        bg-(--background-color)
+        cursor-pointer
     `
 }
