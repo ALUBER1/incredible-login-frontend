@@ -82,3 +82,18 @@ export function conversationCard() {
         cursor-pointer
     `
 }
+
+export function logoutButtonClass() {
+    return `
+        absolute
+        w-fit
+        h-fit
+        right-[0%]
+        bg-(--form-bg-color)
+        p-4
+        rounded-2xl
+        border-2
+        m-4
+        cursor-pointer
+    `
+}
