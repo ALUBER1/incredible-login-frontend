@@ -1,29 +1,16 @@
-'use client'
-
+import { messageSectionClass } from "@/app/classes/classes";
+import MessageUsername from "@/app/components/molecules/messageUsername";
 import MessageList from "@/app/components/molecules/messageList";
-import { MessageDto } from "@/app/dto/messageDto";
-import { useHttp, useLogout } from "@/app/httpProvider";
-import React from "react";
-import { useEffect, useState } from "react";
 
-export default function Conversation({params}: {params: {id: string}}) {
-    const { id } = React.use(params);
-    const [ messages, setMessages ] = useState<MessageDto[] | null>(null);
-    const httpProvider = useHttp()
-    const userId = httpProvider?.getUuid() ?? ""
-    const logout = useLogout()
-
-    useEffect(() => {
-        httpProvider?.getConversation(id)
-            .then(el => setMessages)
-            .catch(err => {
-                if(err.status === 401)logout()
-            })
-    })
+export default async function Conversation({params}: {params: {id: string}}) {
+    const { id } = await params;
 
     return (
-        <>
-            <MessageList messages={messages} userId={userId} />
-        </>
+        <div className="h-full w-full flex items-center justify-center">
+            <div className={messageSectionClass()}>
+                <MessageUsername userId={id} />
+                <MessageList id={id} />
+            </div>
+        </div>
     )
 }

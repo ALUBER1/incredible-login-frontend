@@ -97,3 +97,56 @@ export function logoutButtonClass() {
         cursor-pointer
     `
 }
+
+export function messageClass() {
+    return `
+        h-full 
+        w-fit 
+        align-left 
+        bg-(--background-color) 
+        text-white
+        px-6
+        py-3
+        rounded-2xl
+        rounded-bl-none
+    `
+}
+
+export function messageRecievedClass() {
+    return `
+        h-full 
+        w-fit 
+        align-right 
+        bg-(--background-color) 
+        text-white
+        px-6
+        py-3
+        rounded-2xl
+        rounded-br-none
+    `
+}
+
+export function messageSectionClass() {
+    return `
+        w-[70%] 
+        h-[80%] 
+        flex 
+        flex-col 
+        bg-(--form-bg-color)
+        rounded-2xl 
+        items-center
+    `
+}
+
+export function messageTitleContainer() {
+    return `
+        cursor-pointer 
+        w-full 
+        h-fit 
+        py-10 
+        justify-center 
+        flex 
+        border-2 
+        rounded-t-2xl
+    `
+}

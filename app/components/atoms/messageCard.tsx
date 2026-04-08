@@ -1,9 +1,13 @@
-import { MessageDto } from "@/app/dto/messageDto";
+import { messageClass, messageRecievedClass } from "@/app/classes/classes";
+import { MessageResponseDto } from "@/app/dto/messageResponseDto";
 
-export default function MessageCard({ message }: { message: MessageDto }) {
+export default function MessageCard({ message, id }: { message: MessageResponseDto, id: string }) {
+    const tmp: string = message.sender_uuid === id? messageClass() : messageRecievedClass();
+    const temp: string = (message.sender_uuid !== id? "justify-end" : "")
+    
     return (
-        <div className="w-full h-fit flex flex-row">
-            <p className="h-full w-fit align-left">
+        <div className={`w-full h-fit flex flex-row ${temp}`}>
+            <p className={tmp}>
                 {message.content}
             </p>
         </div>
