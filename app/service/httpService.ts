@@ -115,7 +115,7 @@ export class HttpService {
         return this.httpGateway.getConversations(this.userUuid, this.accessToken)
     }
 
-    public async getConversation(otherUserId: string): Promise<UserResponseDto[]> {
+    public async getConversation(otherUserId: string): Promise<MessageResponseDto[]> {
         return this.httpGateway.getConversation(this.userUuid, otherUserId, this.accessToken)
     }
 
