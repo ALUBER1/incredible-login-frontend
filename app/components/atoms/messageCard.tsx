@@ -1,19 +1,11 @@
 import { MessageDto } from "@/app/dto/messageDto";
 
-export default function MessageCard({ messages, userId }: {messages: [MessageDto], userId: string}) {
+export default function MessageCard({ message }: { message: MessageDto }) {
     return (
-        <>
-            {
-                messages.map(el => {
-                    return (
-                        <div className="w-full h-fit flex flex-row">
-                            <p className="h-full w-fit align-left">
-                                {el.content}
-                            </p>
-                        </div>
-                    )
-                })
-            }
-        </>
+        <div className="w-full h-fit flex flex-row">
+            <p className="h-full w-fit align-left">
+                {message.content}
+            </p>
+        </div>
     )
 }

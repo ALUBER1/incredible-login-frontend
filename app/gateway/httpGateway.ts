@@ -140,8 +140,8 @@ export class HttpGateway {
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async getConversation(userId: string, otherUserId: string, accessToken: string): Promise<UserResponseDto[]> {
-        return this.httpClient.get<UserResponseDto[]>(`${env.BACKEND_URL}/conversations/${userId}/${otherUserId}`, accessToken)
+    public async getConversation(userId: string, otherUserId: string, accessToken: string): Promise<MessageResponseDto[]> {
+        return this.httpClient.get<MessageResponseDto[]>(`${env.BACKEND_URL}/conversations/${userId}/${otherUserId}`, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }

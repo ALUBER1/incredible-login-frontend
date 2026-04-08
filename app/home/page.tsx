@@ -7,9 +7,9 @@ import { sectionClass } from "../classes/classes";
 import ConversationList from "../components/molecules/conversationList";
 
 export default function HomePage() {
-    const [conversations, setConversations] = useState<UserResponseDto[] | null>(null);
-    const logout = useLogout();
-    const httpProvider = useHttp()
+  const [conversations, setConversations] = useState<UserResponseDto[] | null>(null);
+  const logout = useLogout();
+  const httpProvider = useHttp()
 
   useEffect(() => {
     const uuid = httpProvider?.getUuid()
