@@ -150,3 +150,50 @@ export function messageTitleContainer() {
         rounded-t-2xl
     `
 }
+
+export function messageInputClass() {
+    return `
+        w-[90%]
+        bg-(--input-color) 
+        m-5 
+        rounded-md 
+        h-[3em] 
+        outline-none 
+        pl-3 
+        pr-3
+        border-transparent
+        focus:border-b-(--focus-color)
+    `
+}
+
+export function sendMessageButtonClass() {
+    return `
+        cursor-pointer
+        w-[10%] 
+        hover:bg-(--input-color)
+        transition-all
+        ease-in-out
+        duration-300
+        rounded-md 
+        h-[3em]
+        border-1
+        m-5
+        ml-0
+    `
+}
+
+export function homeButtonClass() {
+    return `
+        absolute
+        w-fit
+        h-fit
+        right-[0%]
+        bg-(--form-bg-color)
+        p-4
+        rounded-2xl
+        border-2
+        m-4
+        cursor-pointer
+        top-20
+    `
+}

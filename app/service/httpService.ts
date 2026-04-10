@@ -79,7 +79,7 @@ export class HttpService {
         return this.httpGateway.updateGroup(groupId, newGroup, this.accessToken)
     }
 
-    public async sendMessage(message: MessageDto): Promise<MessageResponseDto> {
+    public async sendMessage(message: MessageDto | null): Promise<MessageResponseDto> {
         return this.httpGateway.sendMessage(message, this.accessToken, this.userUuid)
     }
 
@@ -88,15 +88,15 @@ export class HttpService {
     }
 
     public async getMessage(messageId: string): Promise<MessageResponseDto> {
-        return this.httpGateway.getMessage(messageId, this.accessToken)
+        return this.httpGateway.getMessage(messageId, this.userUuid, this.accessToken)
     }
 
     public async deleteMessage(messageId: string): Promise<MessageResponseDto> {
-        return this.httpGateway.deleteMessage(messageId, this.accessToken)
+        return this.httpGateway.deleteMessage(messageId, this.userUuid, this.accessToken)
     }
 
     public async updateMessage(messageId: string, newMessage: MessageDto): Promise<MessageResponseDto> {
-        return this.httpGateway.updateMessage(messageId, newMessage, this.accessToken)
+        return this.httpGateway.updateMessage(messageId, this.userUuid, newMessage, this.accessToken)
     }
 
     public async getUsersInGroup(groupId: string): Promise<UserResponseDto[]> {
@@ -123,7 +123,7 @@ export class HttpService {
         return this.httpGateway.deleteConversation(this.userUuid, otherUserId, this.accessToken)
     }
 
-    public async login(user: UserDto): Promise<LoginDto | null> {
+    public async login(user: UserDto): Promise<LoginDto> {
         return this.httpGateway.login(user)
     }
 }
