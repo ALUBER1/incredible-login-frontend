@@ -12,7 +12,7 @@ export default function logoutButton() {
 
     return (
         
-        <div className={logoutButtonClass()} hidden={!show}>
+        <div className={logoutButtonClass()} hidden={!show} onClick={logout}>
             <button className="w-fit h-fit cursor-pointer" onClick={logout}>LOGOUT</button>
         </div>
         

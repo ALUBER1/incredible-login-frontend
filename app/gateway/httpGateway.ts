@@ -152,9 +152,9 @@ export class HttpGateway {
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async login(user: UserDto): Promise<LoginDto | null> {
+    public async login(user: UserDto): Promise<LoginDto> {
         return this.httpClient.post<LoginDto>(`${env.BACKEND_URL}/login`, user, "")
             .then(res => res)
-            .catch((err: Error) => {console.log(err.message);return null})
+            .catch((err: Error) => {console.log(err.message);throw err})
     }
 }

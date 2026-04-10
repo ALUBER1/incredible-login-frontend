@@ -181,3 +181,19 @@ export function sendMessageButtonClass() {
         ml-0
     `
 }
+
+export function homeButtonClass() {
+    return `
+        absolute
+        w-fit
+        h-fit
+        right-[0%]
+        bg-(--form-bg-color)
+        p-4
+        rounded-2xl
+        border-2
+        m-4
+        cursor-pointer
+        top-20
+    `
+}

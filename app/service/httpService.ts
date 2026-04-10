@@ -123,7 +123,7 @@ export class HttpService {
         return this.httpGateway.deleteConversation(this.userUuid, otherUserId, this.accessToken)
     }
 
-    public async login(user: UserDto): Promise<LoginDto | null> {
+    public async login(user: UserDto): Promise<LoginDto> {
         return this.httpGateway.login(user)
     }
 }

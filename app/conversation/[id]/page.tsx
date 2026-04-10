@@ -9,9 +9,12 @@ import { MessageResponseDto } from "@/app/dto/messageResponseDto";
 import { useHttp, useLogout } from "@/app/httpProvider";
 import { UserResponseDto } from "@/app/dto/userResponseDto";
 import { MessageDto } from "@/app/dto/messageDto";
+import { useParams } from "next/navigation";
+import HomeButton from "@/app/components/atoms/homeButton";
 
-export default function Conversation({params}: {params: {id: string}}) {
-    const { id } = React.use(params);
+export default function Conversation() {
+    const params = useParams()
+    const id = params.id as string
     const httpProvider = useHttp()
     const userId = httpProvider?.getUuid() ?? ""
     const logout = useLogout()
@@ -25,7 +28,7 @@ export default function Conversation({params}: {params: {id: string}}) {
     });
     
     useEffect(() => {
-        httpProvider?.getUser(userId)
+        httpProvider?.getUser(id)
             .then(setUser)
             .catch(err => {
                 if(err.status === 401)logout()
@@ -57,6 +60,7 @@ export default function Conversation({params}: {params: {id: string}}) {
 
     return (
         <div className="h-full w-full flex items-center justify-center">
+            <HomeButton />
             <div className={messageSectionClass()}>
                 <MessageUsername username={user?.username ?? ''} />
                 <MessageList userId={userId} messages={messages ?? []} />
