@@ -1,6 +1,7 @@
 import { messageSectionClass } from "@/app/classes/classes";
 import MessageUsername from "@/app/components/molecules/messageUsername";
 import MessageList from "@/app/components/molecules/messageList";
+import MessageInput from "@/app/components/molecules/messageInput";
 
 export default async function Conversation({params}: {params: {id: string}}) {
     const { id } = await params;
@@ -10,6 +11,7 @@ export default async function Conversation({params}: {params: {id: string}}) {
             <div className={messageSectionClass()}>
                 <MessageUsername userId={id} />
                 <MessageList id={id} />
+                <MessageInput id={id} callback={callback}/>
             </div>
         </div>
     )

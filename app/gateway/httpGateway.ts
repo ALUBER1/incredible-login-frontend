@@ -86,32 +86,32 @@ export class HttpGateway {
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async sendMessage(message: MessageDto, accessToken: string, userId: string): Promise<MessageResponseDto> {
-        return this.httpClient.post<MessageResponseDto>(`${env.BACKEND_URL}/messages/${userId}`, message, accessToken)
+    public async sendMessage(message: MessageDto | null, accessToken: string, userId: string): Promise<MessageResponseDto> {
+        return this.httpClient.post<MessageResponseDto>(`${env.BACKEND_URL}/users/${userId}/messages`, message, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
     public async getMessages(accessToken: string, userId: string): Promise<MessageResponseDto[]> {
-        return this.httpClient.get<MessageResponseDto[]>(`${env.BACKEND_URL}/messages/${userId}`, accessToken)
+        return this.httpClient.get<MessageResponseDto[]>(`${env.BACKEND_URL}/users/${userId}/messages`, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async getMessage(messageId: string, accessToken: string): Promise<MessageResponseDto> {
-        return this.httpClient.get<MessageResponseDto>(`${env.BACKEND_URL}/messages/${messageId}`, accessToken)
+    public async getMessage(messageId: string, userId: string, accessToken: string): Promise<MessageResponseDto> {
+        return this.httpClient.get<MessageResponseDto>(`${env.BACKEND_URL}/users/${userId}/messages/${messageId}`, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async deleteMessage(messageId: string, accessToken: string): Promise<MessageResponseDto> {
-        return this.httpClient.delete<MessageResponseDto>(`${env.BACKEND_URL}/messages/${messageId}`, accessToken)
+    public async deleteMessage(messageId: string, userId: string, accessToken: string): Promise<MessageResponseDto> {
+        return this.httpClient.delete<MessageResponseDto>(`${env.BACKEND_URL}/users/${userId}/messages/${messageId}`, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
 
-    public async updateMessage(groupId: string, newMessage: MessageDto, accessToken: string): Promise<MessageResponseDto> {
-        return this.httpClient.patch<MessageResponseDto>(`${env.BACKEND_URL}/messages/${groupId}`, newMessage, accessToken)
+    public async updateMessage(groupId: string, userId: string, newMessage: MessageDto, accessToken: string): Promise<MessageResponseDto> {
+        return this.httpClient.patch<MessageResponseDto>(`${env.BACKEND_URL}/users/${userId}/messages/${groupId}`, newMessage, accessToken)
             .then(res => res)
             .catch(err => {console.log(err.message);throw err})
     }
