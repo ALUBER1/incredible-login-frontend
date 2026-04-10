@@ -1,17 +1,66 @@
+'use client'
+
 import { messageSectionClass } from "@/app/classes/classes";
 import MessageUsername from "@/app/components/molecules/messageUsername";
 import MessageList from "@/app/components/molecules/messageList";
 import MessageInput from "@/app/components/molecules/messageInput";
+import React, { useEffect, useState } from "react";
+import { MessageResponseDto } from "@/app/dto/messageResponseDto";
+import { useHttp, useLogout } from "@/app/httpProvider";
+import { UserResponseDto } from "@/app/dto/userResponseDto";
+import { MessageDto } from "@/app/dto/messageDto";
 
-export default async function Conversation({params}: {params: {id: string}}) {
-    const { id } = await params;
+export default function Conversation({params}: {params: {id: string}}) {
+    const { id } = React.use(params);
+    const httpProvider = useHttp()
+    const userId = httpProvider?.getUuid() ?? ""
+    const logout = useLogout()
+
+    const [ user, setUser ] = useState<UserResponseDto | null>(null);
+    const [ messages, setMessages ] = useState<MessageResponseDto[] | null>(null);
+    const [message, setMessage] = useState<MessageDto>({
+        content: '', 
+        sender_uuid: userId, 
+        reciever_uuid: id
+    });
+    
+    useEffect(() => {
+        httpProvider?.getUser(userId)
+            .then(setUser)
+            .catch(err => {
+                if(err.status === 401)logout()
+            })
+        httpProvider?.getConversation(id)
+            .then(setMessages)
+            .catch(err => {
+                if(err.status === 401)logout()
+            })
+    }, [])
+
+    useEffect(() => {
+        if (message.content.length != 0)
+            httpProvider?.sendMessage(message)
+                .then(_ => {
+                    setMessage({
+                        content: '', 
+                        sender_uuid: userId, 
+                        reciever_uuid: id
+                    })
+
+                    return httpProvider.getConversation(id)
+                })
+                .then(setMessages)
+                .catch(err => {
+                    if(err.status === 401)logout()
+                })
+    }, [message])
 
     return (
         <div className="h-full w-full flex items-center justify-center">
             <div className={messageSectionClass()}>
-                <MessageUsername userId={id} />
-                <MessageList id={id} />
-                <MessageInput id={id} callback={callback}/>
+                <MessageUsername username={user?.username ?? ''} />
+                <MessageList userId={userId} messages={messages ?? []} />
+                <MessageInput userId={userId} id={id} callback={setMessage}/>
             </div>
         </div>
     )
