@@ -98,7 +98,7 @@ export function logoutButtonClass() {
     `
 }
 
-export function messageClass() {
+export function messageRecievedClass() {
     return `
         h-full 
         w-fit 
@@ -112,7 +112,7 @@ export function messageClass() {
     `
 }
 
-export function messageRecievedClass() {
+export function messageSentClass() {
     return `
         h-full 
         w-fit 
