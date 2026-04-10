@@ -4,7 +4,6 @@ import { ChangeEvent, useEffect, useState } from "react";
 import InputField from "../atoms/inputField";
 import SubmitButton from "../atoms/submitButton";
 import { useRouter } from "next/navigation";
-import { useHttp } from "@/app/httpProvider";
 import { container } from "@/app/classes/classes";
 import PasswordInputField from "../atoms/passwordInputField";
 
@@ -12,20 +11,11 @@ enum InvalidType {
     NOERROR, INVALID, WRONGPASSWORD
 }
 
-export default function SignInForm() {
+export default function SignInForm({callback}: {callback: (signInUsername: string, signInPassword: string) => void}) {
     const [signInUsername, setSignInUsername] = useState<string | null>(null);
     const [signInPassword, setSignInPassword] = useState<string | null>(null);
     const router = useRouter();
-    const httpProvider = useHttp();
-    const [token, setToken] = useState('')
     const [invalid, setInvalid] = useState<InvalidType>(InvalidType.NOERROR);
-
-    useEffect(
-        () => {
-            if (localStorage && localStorage.getItem('ACCESS_TOKEN'))
-                router.replace('/home')
-        }, [token]
-    )
 
     useEffect(() => {
         setTimeout(() => {
@@ -35,14 +25,17 @@ export default function SignInForm() {
     }, [invalid])
 
     const handleSignIn = () => {
-        if (signInUsername && signInPassword)
-            httpProvider?.createUser({username: signInUsername, password: signInPassword})
-                .then((res) => {
-                    httpProvider.setInfo(res.access_token, res.user.uuid)
-                    setToken(res.access_token)
-                })
-        else
+        if (signInUsername && signInPassword) {
+            try {
+                callback(signInUsername, signInPassword)
+                router.replace("/home")
+            } catch(_) {
+                console.log("hello1")
+                setInvalid(InvalidType.INVALID)
+            }
+        } else {
             setInvalid(InvalidType.INVALID)
+        }
     };
 
     const handleSignInUsername = (value: ChangeEvent<HTMLInputElement>) => {
