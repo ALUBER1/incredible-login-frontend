@@ -11,8 +11,10 @@ export default function logoutButton() {
     let show = pathName !== "/login"
 
     return (
-        <div className={logoutButtonClass()}>
-            {show && <button className="w-fit h-fit cursor-pointer" onClick={logout}>LOGOUT</button>}
+        
+        <div className={logoutButtonClass()} hidden={!show}>
+            <button className="w-fit h-fit cursor-pointer" onClick={logout}>LOGOUT</button>
         </div>
+        
     )
 }
