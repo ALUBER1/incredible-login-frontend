@@ -1,16 +1,16 @@
 'use client'
 
 import { messageSectionClass } from "@/app/classes/classes";
-import MessageUsername from "@/app/components/molecules/messageUsername";
 import MessageList from "@/app/components/molecules/messageList";
 import MessageInput from "@/app/components/molecules/messageInput";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageResponseDto } from "@/app/dto/messageResponseDto";
 import { useHttp, useLogout } from "@/app/httpProvider";
 import { UserResponseDto } from "@/app/dto/userResponseDto";
 import { MessageDto } from "@/app/dto/messageDto";
 import { useParams } from "next/navigation";
 import HomeButton from "@/app/components/atoms/homeButton";
+import MessageTitle from "@/app/components/molecules/messageTitle";
 
 export default function Conversation() {
     const params = useParams()
@@ -62,9 +62,13 @@ export default function Conversation() {
         <div className="h-full w-full flex items-center justify-center">
             <HomeButton />
             <div className={messageSectionClass()}>
-                <MessageUsername username={user?.username ?? ''} />
+                <MessageTitle title={user?.username ?? ''} />
                 <MessageList userId={userId} messages={messages ?? []} />
-                <MessageInput userId={userId} id={id} callback={setMessage}/>
+                <MessageInput callback={message => setMessage({
+                    content: message, 
+                    sender_uuid: userId, 
+                    reciever_uuid: id
+                })}/>
             </div>
         </div>
     )

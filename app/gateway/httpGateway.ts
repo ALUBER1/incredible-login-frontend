@@ -7,6 +7,8 @@ import { GroupDto } from "../dto/groupDto";
 import { MessageDto } from "../dto/messageDto";
 import { MessageResponseDto } from "../dto/messageResponseDto";
 import LoginDto from "../dto/loginDto";
+import { GroupMessageResponseDto } from "../dto/groupMessageResponseDto";
+import { GroupMessageDto } from "../dto/groupMessageDto";
 
 interface Error {
     response_code: number,
@@ -155,6 +157,24 @@ export class HttpGateway {
     public async login(user: UserDto): Promise<LoginDto> {
         return this.httpClient.post<LoginDto>(`${env.BACKEND_URL}/login`, user, "")
             .then(res => res)
-            .catch((err: Error) => {console.log(err.message);throw err})
+            .catch(err => {console.log(err.message);throw err})
+    }
+
+    public async getUsersGroups(userId: string, accessToken: string): Promise<GroupResponseDto[]> {
+        return this.httpClient.get<GroupResponseDto[]>(`${env.BACKEND_URL}/users/${userId}/groups`, accessToken)
+            .then(res => res)
+            .catch(err => {console.log(err.message);throw err})
+    }
+
+    public async getGroupMessages(groupId: string, accessToken: string): Promise<GroupMessageResponseDto[]> {
+        return this.httpClient.get<GroupMessageResponseDto[]>(`${env.BACKEND_URL}/groups/${groupId}/messages`, accessToken)
+            .then(res => res)
+            .catch(err => {console.log(err.message);throw err})
+    }
+
+    public async sendGroupMessage(groupId: string, message: GroupMessageDto, accessToken: string): Promise<GroupMessageResponseDto> {
+        return this.httpClient.post<GroupMessageResponseDto>(`${env.BACKEND_URL}/groups/${groupId}/messages`, message, accessToken)
+            .then(res => res)
+            .catch(err => {console.log(err.message);throw err})
     }
 }
