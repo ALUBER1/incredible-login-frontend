@@ -8,7 +8,7 @@ export default function MessageList({ userId, messages }: {userId: string, messa
             {
                 messages?.map((el, index) => {
                     return (
-                        <MessageCard message={el} key={index} id={userId} />
+                        <MessageCard message={el.content} key={index} sent={userId == el.sender_uuid} />
                     )
                 })
             }

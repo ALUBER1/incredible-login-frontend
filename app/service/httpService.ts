@@ -6,6 +6,8 @@ import { GroupResponseDto } from "../dto/groupResponseDto";
 import { MessageDto } from "../dto/messageDto";
 import { MessageResponseDto } from "../dto/messageResponseDto";
 import LoginDto from "../dto/loginDto";
+import { GroupMessageResponseDto } from "../dto/groupMessageResponseDto";
+import { GroupMessageDto } from "../dto/groupMessageDto";
 
 export class HttpService {
     httpGateway: HttpGateway;
@@ -125,5 +127,17 @@ export class HttpService {
 
     public async login(user: UserDto): Promise<LoginDto> {
         return this.httpGateway.login(user)
+    }
+
+    public async getUsersGroups(): Promise<GroupResponseDto[]> {
+        return this.httpGateway.getUsersGroups(this.userUuid, this.accessToken)
+    }
+
+    public async getGroupMessages(groupId: string): Promise<GroupMessageResponseDto[]> {
+        return this.httpGateway.getGroupMessages(groupId, this.accessToken)
+    }
+
+    public async sendGroupMessage(groupId: string, message: GroupMessageDto): Promise<GroupMessageResponseDto> {
+        return this.httpGateway.sendGroupMessage(groupId, message, this.accessToken)
     }
 }
