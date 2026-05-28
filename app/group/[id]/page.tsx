@@ -4,8 +4,7 @@ import { messageSectionClass } from "@/app/classes/classes";
 import MessageInput from "@/app/components/molecules/messageInput";
 import { useEffect, useState } from "react";
 import { useHttp, useLogout } from "@/app/httpProvider";
-import { useParams } from "next/navigation";
-import HomeButton from "@/app/components/atoms/homeButton";
+import { useParams, useRouter } from "next/navigation";
 import { GroupResponseDto } from "@/app/dto/groupResponseDto";
 import MessageTitle from "@/app/components/molecules/messageTitle";
 import { GroupMessageDto } from "@/app/dto/groupMessageDto";
@@ -17,7 +16,8 @@ export default function GroupConversation() {
     const groupId = params.id as string
     const httpProvider = useHttp()
     const userId = httpProvider?.getUuid() ?? ""
-    const logout = useLogout()
+    const logout = useLogout();
+    const router = useRouter();
 
     const [ group, setGroup ] = useState<GroupResponseDto | null>(null);
     const [ messages, setMessages ] = useState<GroupMessageResponseDto[] | null>(null);
@@ -60,9 +60,8 @@ export default function GroupConversation() {
 
     return (
         <div className="h-full w-full flex items-center justify-center">
-            <HomeButton />
             <div className={messageSectionClass()}>
-                <MessageTitle title={group?.name ?? ''} />
+                <MessageTitle title={group?.name ?? ''} callback={() => router.replace("/home")} />
                 <GroupMessageList userId={userId} messages={messages ?? []} />
                 <MessageInput callback={message => setMessage({
                     content: message, 
