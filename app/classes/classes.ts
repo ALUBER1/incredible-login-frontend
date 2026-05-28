@@ -140,11 +140,11 @@ export function messageSectionClass() {
 
 export function messageTitleContainer() {
     return `
-        cursor-pointer 
         w-full 
         h-fit 
         py-10 
         justify-center 
+        items-center
         flex 
         border-2 
         rounded-t-2xl
@@ -195,5 +195,16 @@ export function homeButtonClass() {
         m-4
         cursor-pointer
         top-20
+    `
+}
+
+export function backButtonClass() {
+    return `
+        cursor-pointer
+        hover:bg-(--focus-color)
+        p-2
+        rounded-4xl
+        w-[52px]
+        h-[52px]
     `
 }

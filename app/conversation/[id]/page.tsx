@@ -8,8 +8,7 @@ import { MessageResponseDto } from "@/app/dto/messageResponseDto";
 import { useHttp, useLogout } from "@/app/httpProvider";
 import { UserResponseDto } from "@/app/dto/userResponseDto";
 import { MessageDto } from "@/app/dto/messageDto";
-import { useParams } from "next/navigation";
-import HomeButton from "@/app/components/atoms/homeButton";
+import { useParams, useRouter } from "next/navigation";
 import MessageTitle from "@/app/components/molecules/messageTitle";
 
 export default function Conversation() {
@@ -18,6 +17,7 @@ export default function Conversation() {
     const httpProvider = useHttp()
     const userId = httpProvider?.getUuid() ?? ""
     const logout = useLogout()
+    const router = useRouter();
 
     const [ user, setUser ] = useState<UserResponseDto | null>(null);
     const [ messages, setMessages ] = useState<MessageResponseDto[] | null>(null);
@@ -60,9 +60,8 @@ export default function Conversation() {
 
     return (
         <div className="h-full w-full flex items-center justify-center">
-            <HomeButton />
             <div className={messageSectionClass()}>
-                <MessageTitle title={user?.username ?? ''} />
+                <MessageTitle title={user?.username ?? ''} callback={() => router.replace("/home")} />
                 <MessageList userId={userId} messages={messages ?? []} />
                 <MessageInput callback={message => setMessage({
                     content: message, 

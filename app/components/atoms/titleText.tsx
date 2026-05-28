@@ -1,9 +1,9 @@
 import { ReactNode } from "react";
 
-export default function TitleText({ children }: { children: ReactNode }) {
+export default function TitleText({ children, onClick }: { children: ReactNode, onClick: () => void }) {
     return (
         <>
-            <p className="h-fit w-fit text-4xl">{children}</p>
+            <p onClick={onClick} className="h-fit w-fit text-4xl cursor-pointer">{children}</p>
         </>
     )
 }
