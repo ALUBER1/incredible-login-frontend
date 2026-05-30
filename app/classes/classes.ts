@@ -208,3 +208,30 @@ export function backButtonClass() {
         h-[52px]
     `
 }
+
+export function createButtonContainerClass() {
+    return `
+        absolute
+        w-[50px]
+        h-[50px]
+        right-30
+        bottom-30
+        bg-(--form-bg-color)
+        rounded-4xl
+        border-2
+        cursor-pointer
+        flex
+        justify-center
+        items-center
+        
+    `
+}
+
+export function createButtonClass() {
+    return `
+        w-[25px]
+        h-[25px]
+        cursor-pointer
+        md-35
+    `
+}
