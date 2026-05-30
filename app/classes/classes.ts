@@ -211,27 +211,61 @@ export function backButtonClass() {
 
 export function createButtonContainerClass() {
     return `
-        absolute
-        w-[50px]
-        h-[50px]
-        right-30
-        bottom-30
+        absolute 
+        right-[5%] 
+        bottom-[5%] 
+        flex 
+        flex-col 
+        gap-4
+        justify-center
+        items-end
+    `
+}
+    
+export function createButtonClass() {
+    return `
+        w-[25px]
         bg-(--form-bg-color)
-        rounded-4xl
-        border-2
+        h-[25px]
+        cursor-pointer
+        md-35
         cursor-pointer
         flex
         justify-center
         items-center
-        
+        rounded-4xl
+        border-2
+        p-6
+        transition-transform
+        duration-300
     `
 }
 
-export function createButtonClass() {
+export function createChatOverlayClass() {
     return `
-        w-[25px]
+        absolute
+        w-[90%]
+        h-[80%]
+        border-2
+        rounded-2xl
+        bg-(--form-bg-color)
+    `
+}
+
+export function chatButtonsClass() {
+    return `
+        w-fit
+        h-fit
+        bg-(--form-bg-color)
         h-[25px]
         cursor-pointer
         md-35
+        cursor-pointer
+        flex
+        justify-center
+        items-center
+        rounded-4xl
+        border-2
+        p-2
     `
 }

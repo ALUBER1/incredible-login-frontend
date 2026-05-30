@@ -8,7 +8,7 @@ export default function GroupConversationCard({group, callback}: {group: GroupRe
             className={conversationCard()}
         >
             <p className="w-fit text-white">{group.name}</p>
-            <p className="w-fit text-white">coming soon :(</p>
+            <p className="w-fit text-white">GROUP</p>
         </div>
     )
 }

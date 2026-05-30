@@ -8,7 +8,7 @@ export default function ConversationCard({conversation, callback}: {conversation
             className={conversationCard()}
         >
             <p className="w-fit text-white">{conversation.username}</p>
-            <p className="w-fit text-white">coming soon :(</p>
+            <p className="w-fit text-white">USER</p>
         </div>
     )
 }
