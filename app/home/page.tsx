@@ -7,11 +7,12 @@ import { sectionClass } from "../classes/classes";
 import ConversationList from "../components/molecules/conversationList";
 import { GroupResponseDto } from "../dto/groupResponseDto";
 import CreateChatButton from "../components/molecules/createChatButton";
+import CreateChatOverlay from "../components/molecules/createChatOverlay";
 
 export default function HomePage() {
   const [conversations, setConversations] = useState<UserResponseDto[] | null>(null);
   const [groups, setGroups] = useState<GroupResponseDto[] | null>(null);
-  const [show, setShow] = useState<boolean>(false)
+  const [type, setType] = useState<string | null>(null)
   const logout = useLogout();
   const httpProvider = useHttp()
 
@@ -37,20 +38,18 @@ export default function HomePage() {
   return (
     <div className="h-full w-full flex items-center justify-center">
       {
-        !show && (
+        !type && (
           <>
             <div className={sectionClass()}>
               <ConversationList conversations={conversations} groups={groups ?? []} />
             </div>
-            <CreateChatButton callback={() => setShow(true)} />
+            <CreateChatButton callback={setType} />
           </>
         )
       }
       {
-        show && (
-          <div>
-
-          </div>
+        type && (
+          <CreateChatOverlay type={type} />
         )
       }
     </div>
