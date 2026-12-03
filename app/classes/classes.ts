@@ -7,15 +7,17 @@ export function sectionClass(): string {
         bg-(--form-bg-color)
         rounded-2xl 
         items-center
+        justify-center
         p-10
+        gap-10
     `
 }
 
 export function inputFieldClass(): string {
     return `
         bg-(--input-color) 
-        w-[50%] 
         mt-10 
+        w-full
         rounded-md 
         h-[3em] 
         outline-none 
@@ -29,7 +31,7 @@ export function inputFieldClass(): string {
 export function loginButtonClass(): string {
     return `
         cursor-pointer
-        w-[50%] 
+        w-full 
         hover:bg-(--input-color)
         transition-all
         ease-in-out
@@ -43,7 +45,7 @@ export function loginButtonClass(): string {
 export function invalidInputClass(): string {
     return `
         bg-(--input-color) 
-        w-[50%] 
+        w-full
         mt-10 
         rounded-md 
         h-[3em] 
@@ -59,9 +61,10 @@ export function container(): string {
     return `
         flex 
         flex-col 
-        w-full 
         justify-center 
         items-center
+        w-[50%]
+        h-fit
     `
 }
 

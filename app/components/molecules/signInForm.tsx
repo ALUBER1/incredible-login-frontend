@@ -31,9 +31,13 @@ export default function SignInForm({callback, invalid}: {callback: (signInUserna
     return (
         <div className={container()}>
             <h1 className="h-[3em] text-2xl">Non hai un account? Registrati!</h1>
-            <InputField onChange={handleSignInUsername} invalid={invalid}>username</InputField>
-            <PasswordInputField onChange={handleSignInPassword} invalid={invalid}>password</PasswordInputField><br />
-            <SubmitButton callback={handleSignIn}>Sign In</SubmitButton>
+            <div className="h-full w-full">
+                <InputField onChange={handleSignInUsername} invalid={invalid}>username</InputField>
+                <PasswordInputField onChange={handleSignInPassword} invalid={invalid}>password</PasswordInputField><br />
+            </div>
+            <div className="h-full w-full mt-6">
+                <SubmitButton callback={handleSignIn}>Sign In</SubmitButton>
+            </div>
         </div>
     )
 }

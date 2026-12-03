@@ -32,9 +32,10 @@ export default function LoginForm({callback, invalid}: {callback: (signInUsernam
         <div className={container()}>
             <InputField onChange={handleUsername} invalid={invalid}>username</InputField>
             <PasswordInputField onChange={handlePassword} invalid={invalid}>password</PasswordInputField>
-            <h6 className="w-[50%] cursor-pointer">password dimenticata?</h6>
-            <br />
-            <SubmitButton callback={handleLogin}>LOGIN</SubmitButton>
+            <div className="w-full mt-6">
+                <h6 className="w-[50%] cursor-pointer">password dimenticata?</h6>
+                <SubmitButton callback={handleLogin}>LOGIN</SubmitButton>
+            </div>
         </div>
     )
 }

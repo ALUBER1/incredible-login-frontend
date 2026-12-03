@@ -54,10 +54,14 @@ export default function LandingPage() {
     return (
         <div className="h-full w-full flex items-center justify-center">
             <div className={sectionClass()}>
-                <LoginForm callback={handleLogin} invalid={loginInvalid} />
-                <SignInWith />
-                <hr className="w-[90%] mt-10" />
-                <SignInForm callback={handleSignIn} invalid={signInInvalid} />
+                <div className="w-full flex flex-col items-center justify-end h-[49%] gap-10">
+                    <LoginForm callback={handleLogin} invalid={loginInvalid} />
+                    <SignInWith />
+                </div>
+                <hr className="w-[90%]" />
+                <div className="w-full flex flex-col items-center justify-start h-[49%]">
+                    <SignInForm callback={handleSignIn} invalid={signInInvalid} />
+                </div>
             </div>
         </div>
     )
